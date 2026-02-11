@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sasi 💗</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f8c8c8; /* pastel flesh */
+        font-family: 'Segoe UI', cursive;
+        overflow: hidden;
+    }
+
+    .container {
+        background: #fff0f0;
+        padding: 60px 70px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        text-align: center;
+        position: relative;
+    }
+
+    h2 {
+        color: #c06c84;
+        margin-bottom: 50px;
+        font-size: 24px;
+    }
+
+    button {
+        padding: 12px 28px;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        position: absolute;
+    }
+
+    #yesBtn {
+        background-color: #ff8fab;
+        color: white;
+        left: 35%;
+        top: 70%;
+    }
+
+    #yesBtn:hover {
+        background-color: #ff5d8f;
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: white;
+        color: #c06c84;
+        border: 2px solid #c06c84;
+        left: 55%;
+        top: 70%;
+    }
+
+    /* Thinking bubble */
+    .thinking {
+        position: absolute;
+        top: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: white;
+        padding: 10px 15px;
+        border-radius: 15px;
+        font-size: 14px;
+        color: #c06c84;
+        display: none;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .thinking::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 25px;
+        width: 15px;
+        height: 15px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 25px 8px 0 white;
+    }
+
+    .celebration {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background: #ffd6d6;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: #b56576;
+        font-size: 36px;
+        font-weight: bold;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 24px;
+        animation: floatUp 5s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) scale(1); opacity: 1; }
+        100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainBox">
+    <div class="thinking" id="funMsg">
+        Kolanthaye pethachu inime lam NO click pana mudiyathu 😛
+    </div>
+
+    <h2>Sasi 💗<br>Will you be my Valentine?</h2>
+
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<div class="celebration" id="celebration">
+    You are stuck with me forever Sasi 💞
+	<img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Celebration GIF">
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const funMsg = document.getElementById("funMsg");
+    const celebration = document.getElementById("celebration");
+    const mainBox = document.getElementById("mainBox");
+
+    const maxDistance = 226; // 6cm approx
+
+    noBtn.addEventListener("mouseover", () => {
+        funMsg.style.display = "block";
+
+        const rect = mainBox.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const angle = Math.random() * 2 * Math.PI;
+        const radius = Math.random() * maxDistance;
+
+        let newX = centerX + Math.cos(angle) * radius - noBtn.offsetWidth / 2;
+        let newY = centerY + Math.sin(angle) * radius - noBtn.offsetHeight / 2;
+
+        // Ensure it stays inside viewport
+        newX = Math.max(10, Math.min(window.innerWidth - noBtn.offsetWidth - 10, newX));
+        newY = Math.max(10, Math.min(window.innerHeight - noBtn.offsetHeight - 10, newY));
+
+        noBtn.style.left = newX + "px";
+        noBtn.style.top = newY + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+        mainBox.style.display = "none";
+        celebration.style.display = "flex";
+
+        // Floating hearts
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💗";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            celebration.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }, 300);
+    });
+</script>
+
+</body>
+</html>
